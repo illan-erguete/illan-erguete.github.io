@@ -1,15 +1,23 @@
 import './App.css';
 
+function ErgueteLinks() {
+  return (<div className="ErgueteLinks">
+      <a href="https://illan-erguete.github.io">Illan Erguete Home Page</a>
+      <a href="https://github.com/illan-erguete/">GitHub Repositories</a>
+    </div>)
+
+
+}
+
 function App() {
   return (
+    <body>
+    <h1>Codespaces React Test Project</h1>  
     <div className="App">
       <header className="App-header">
         <img src="Octocat.png" className="App-logo" alt="logo" />
         <p>
-          GitHub Codespaces <span className="heart">♥️</span> React
-        </p>
-        <p className="small">
-          Edit <code>src/App.jsx</code> and save to reload.
+          <ErgueteLinks/>
         </p>
         <p>
           <a
@@ -23,6 +31,7 @@ function App() {
         </p>
       </header>
     </div>
+    </body>
   );
 }
 
