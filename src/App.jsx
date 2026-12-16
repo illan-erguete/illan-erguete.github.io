@@ -4,6 +4,8 @@ function ErgueteLinks() {
   return (<div className="ErgueteLinks">
       <a href="https://illan-erguete.github.io">Illan Erguete Home Page</a>
       <a href="https://github.com/illan-erguete/">GitHub Repositories</a>
+      <a href="https://www.linkedin.com/in/illan-erguete/">LinkedIn Profile</a>
+      
     </div>)
 
 
