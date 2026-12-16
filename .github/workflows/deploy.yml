@@ -34,8 +34,6 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Vite suele generar la carpeta 'dist', aunque el README de este template menciona 'build'.
-          # Revisa en vite.config.js cuál es tu outDir.
           path: './dist'
 
   deploy:
