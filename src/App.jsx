@@ -159,8 +159,14 @@ function App() {
               )}
               {history.map((line, index) => (
                 <div className={`output-line ${line.kind}`} key={`${index}-${line.text}`}>
-                  {line.kind === 'command' && <span className="prompt">&gt;</span>}
-                  <pre>{line.text}</pre>
+                  {line.kind === 'command' ? (
+                    <>
+                      <span className="prompt">&gt;</span>
+                      <pre>{line.text}</pre>
+                    </>
+                  ) : (
+                    <pre>{line.text}</pre>
+                  )}
                 </div>
               ))}
               <div className="input-line">

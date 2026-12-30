@@ -173,10 +173,17 @@ h1 {
   align-items: start;
 }
 
+.output-line:not(.command) {
+  display: block;
+  width: 100%;
+}
+
 .output-line pre {
+  width: 100%;
   margin: 0;
   white-space: pre-wrap;
-  word-break: break-word;
+  overflow-wrap: anywhere;
+  word-break: normal;
   font: inherit;
 }
 
