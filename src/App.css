@@ -221,6 +221,59 @@ h1 {
   pointer-events: none;
 }
 
+.alert-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(24, 32, 38, 0.42);
+}
+
+.alert-dialog {
+  width: min(420px, 100%);
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: 10px 10px 0 var(--lime);
+  padding: 24px;
+}
+
+.alert-eyebrow {
+  margin: 0 0 8px;
+  font: 700 12px "Courier New", monospace;
+}
+
+.alert-dialog h2 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: 0;
+}
+
+.alert-dialog #alert-message {
+  margin: 16px 0 22px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.alert-dialog button {
+  min-width: 84px;
+  height: 38px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.alert-dialog button:hover,
+.alert-dialog button:focus-visible {
+  background: var(--ink);
+  color: white;
+}
+
 @media (max-width: 680px) {
   .site-header {
     height: auto;

@@ -6,6 +6,8 @@ function TerminalView({
   history,
   terminalEndRef,
   sandboxRef,
+  alertMessage,
+  closeAlert,
   handleKeyDown,
   clearTerminal,
 }) {
@@ -72,6 +74,24 @@ function TerminalView({
         srcDoc={sandboxDocument}
         sandbox="allow-scripts"
       />
+
+      {alertMessage !== null && (
+        <div className="alert-backdrop" role="presentation" onClick={closeAlert}>
+          <div
+            className="alert-dialog"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="alert-title"
+            aria-describedby="alert-message"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <p className="alert-eyebrow">JAVASCRIPT ALERT</p>
+            <h2 id="alert-title">Sandbox message</h2>
+            <p id="alert-message">{alertMessage}</p>
+            <button type="button" onClick={closeAlert} autoFocus>OK</button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

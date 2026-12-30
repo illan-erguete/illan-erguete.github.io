@@ -7,6 +7,9 @@ function useTerminal() {
   // Store commands and their results for rendering in the terminal window.
   const [history, setHistory] = useState([]);
 
+  // Store the text for the main-window alert dialog opened by alert().
+  const [alertMessage, setAlertMessage] = useState(null);
+
   // Keep successful submitted commands separate so the arrow keys can revisit them.
   const [commandHistory, setCommandHistory] = useState([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
@@ -29,6 +32,8 @@ function useTerminal() {
           kind: event.data.value.level,
           text: event.data.value.value,
         }]);
+      } else if (event.data.type === 'alert') {
+        setAlertMessage(event.data.value);
       } else {
         setHistory((lines) => [...lines, {
           kind: event.data.type,
@@ -110,6 +115,8 @@ function useTerminal() {
     history,
     terminalEndRef,
     sandboxRef,
+    alertMessage,
+    closeAlert: () => setAlertMessage(null),
     runCode,
     handleKeyDown,
     clearTerminal: () => setHistory([]),

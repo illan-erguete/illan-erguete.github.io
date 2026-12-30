@@ -14,6 +14,11 @@ const sandboxDocument = `<!doctype html>
     };
   });
 
+  // Emulate browser alerts inside the React window instead of opening a browser dialog.
+  window.alert = (message) => {
+    send('alert', String(message));
+  };
+
   // Report uncaught browser errors produced by code running in the sandbox.
   window.onerror = (message) => send('error', String(message));
 
