@@ -2,8 +2,8 @@ import { expect, test } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('renders the JavaScript terminal', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeDefined();
+  expect(screen.getByRole('heading', { name: /interactive terminal/i })).toBeDefined();
+  expect(screen.getByRole('textbox', { name: /terminal/i })).toBeDefined();
 });
