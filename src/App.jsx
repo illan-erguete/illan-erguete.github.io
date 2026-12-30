@@ -23,60 +23,15 @@ const sandboxDocument = `<!doctype html>
     catch { return String(value); }
   }
 
-  function splitLastStatement(code) {
-    let quote = null;
-    let escaped = false;
-    let depth = 0;
-    let separator = -1;
-
-    for (let index = 0; index < code.length; index += 1) {
-      const char = code[index];
-
-      if (escaped) {
-        escaped = false;
-        continue;
-      }
-      if (quote) {
-        if (char === '\\') escaped = true;
-        else if (char === quote) quote = null;
-        continue;
-      }
-      if (char === '"' || char === "'" || char.charCodeAt(0) === 96) {
-        quote = char;
-        continue;
-      }
-      if ('([{'.includes(char)) depth += 1;
-      if (')]}'.includes(char)) depth = Math.max(0, depth - 1);
-      if (depth === 0 && (char === ';' || char === '\n')) separator = index;
-    }
-
-    if (separator < 0) return null;
-    const prefix = code.slice(0, separator).trim();
-    const suffix = code.slice(separator + 1).trim();
-    return prefix && suffix ? [prefix, suffix] : null;
-  }
-
   window.addEventListener('message', async (event) => {
     if (event.source !== parent || event.data?.source !== 'js-terminal') return;
 
     try {
       const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
       const code = event.data.code;
-      let result;
-
-      try {
-        result = await new AsyncFunction(
-          'return await eval(' + JSON.stringify(code) + ');'
-        )();
-      } catch (evaluationError) {
-        if (!(evaluationError instanceof SyntaxError)) throw evaluationError;
-
-        const parts = splitLastStatement(code);
-        if (!parts) throw evaluationError;
-        result = await new AsyncFunction(
-          parts[0] + '\nreturn await eval(' + JSON.stringify(parts[1]) + ');'
-        )();
-      }
+      const result = await new AsyncFunction(
+        'return await eval(' + JSON.stringify(code) + ');'
+      )();
 
       if (typeof result !== 'undefined') {
         send('result', formatValue(result));
